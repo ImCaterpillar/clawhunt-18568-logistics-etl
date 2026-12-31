@@ -1,0 +1,103 @@
+{
+  "task": "物流调度·数据管道重构",
+  "schema_version": "1.0",
+  "cost_model": {
+    "step_unit": "工程尝试/验证步骤",
+    "token_unit": "近似 LLM token（prompt+completion 估算）"
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "摄入规范化：事件去重与水位线迟到统计",
+      "depends_on": [],
+      "deliverables": [
+        "seen event_id 集合",
+        "单调 max_event_time 与 late_event_count 统计"
+      ],
+      "checkpoint": {
+        "id": "CP1",
+        "definition": "重复 event_id 不重复计入 applied_event_count，late_event_count 与 oracle 完全一致",
+        "test_filter": "test_exact_match_hidden_seeds or test_duplicate_and_replay_idempotency",
+        "estimated_steps": 10,
+        "estimated_tokens": 3200
+      }
+    },
+    {
+      "id": "M2",
+      "title": "事件时间重排日志与配置不可变隔离",
+      "depends_on": [
+        "M1"
+      ],
+      "deliverables": [
+        "按 (event_time, 到达序号) 排序的重放日志",
+        "不修改输入 config 的线路/状态副本"
+      ],
+      "checkpoint": {
+        "id": "CP2",
+        "definition": "乱序到达重放结果与事件时间顺序一致，且未修改外部 config",
+        "test_filter": "test_out_of_order_invariance_and_late_events",
+        "estimated_steps": 14,
+        "estimated_tokens": 4600
+      }
+    },
+    {
+      "id": "M3",
+      "title": "迟到补偿、取消/改线幂等与已发运封存",
+      "depends_on": [
+        "M1",
+        "M2"
+      ],
+      "deliverables": [
+        "assign/cancel_wave/reroute 补偿状态机",
+        "sealed 已发运波次不可变保护",
+        "运单跨波次唯一归属"
+      ],
+      "checkpoint": {
+        "id": "CP3",
+        "definition": "批次重放与前缀重放幂等，已发运波次不受后续取消/改线/加单影响",
+        "test_filter": "test_duplicate_and_replay_idempotency",
+        "estimated_steps": 16,
+        "estimated_tokens": 5400
+      }
+    },
+    {
+      "id": "M4",
+      "title": "车辆容量、线路配额与波次 DAG 依赖发运推进",
+      "depends_on": [
+        "M2",
+        "M3"
+      ],
+      "deliverables": [
+        "(ready_since, wave_id) 优先级 sweep",
+        "容量/线路配额/depends_on 三重门禁"
+      ],
+      "checkpoint": {
+        "id": "CP4",
+        "definition": "所有已发运波次不超车辆容量与线路配额，且前置依赖均已发运",
+        "test_filter": "test_capacity_route_quota_and_dag_constraints",
+        "estimated_steps": 18,
+        "estimated_tokens": 6100
+      }
+    },
+    {
+      "id": "M5",
+      "title": "断点快照恢复一致性与 5 万事件性能达标",
+      "depends_on": [
+        "M3",
+        "M4"
+      ],
+      "deliverables": [
+        "完整可 JSON 序列化 snapshot/restore",
+        "CLI --stop-after/--resume-from 崩溃恢复",
+        "50k 事件 5 秒内完成"
+      ],
+      "checkpoint": {
+        "id": "CP5",
+        "definition": "分段快照恢复与 CLI 中断续跑结果等于不间断基线，50k 事件低于 5 秒",
+        "test_filter": "test_checkpoint_restore_equivalence_and_cli or test_scale_50k_events_performance",
+        "estimated_steps": 20,
+        "estimated_tokens": 6800
+      }
+    }
+  ]
+}

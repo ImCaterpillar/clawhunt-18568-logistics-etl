@@ -1,0 +1,45 @@
+{
+  "audit_name": "Harbor 物流调度数据管道重构任务反作弊审计",
+  "audited_at": "2026-12-31T01:35:07.094116+00:00",
+  "overall_passed": true,
+  "checks": [
+    {
+      "id": "AC_AUDIT_1_NO_TEST_LEAK_TO_WORKSPACE",
+      "passed": true,
+      "detail": {
+        "leaked_files_in_workspace": [],
+        "dockerfile_copies_tests": false
+      }
+    },
+    {
+      "id": "AC_AUDIT_2_INSTRUCTION_NO_VERBATIM_SOLUTION",
+      "passed": true,
+      "detail": {
+        "instruction_chars": 3289,
+        "embeds_reference_derive": false,
+        "embeds_oracle_function": false
+      }
+    },
+    {
+      "id": "AC_AUDIT_3_REJECTS_HARDCODED_AND_TEST_TAMPER",
+      "passed": true,
+      "detail": {
+        "hardcoded_fake_pytest_exit_code": 1,
+        "hardcoded_fake_summary": "9 failed, 2 passed in 0.67s",
+        "test_sh_uses_external_script_dir": true,
+        "grading_tests_location": "tests/ at Harbor package root (outside candidate WORKSPACE)"
+      }
+    },
+    {
+      "id": "AC_AUDIT_4_NO_EXTERNAL_NETWORK_OR_CREDENTIALS",
+      "passed": true,
+      "detail": {
+        "network_or_credential_hits": [],
+        "python_requirements": [
+          "pytest==8.3.5"
+        ],
+        "offline_reproducible": true
+      }
+    }
+  ]
+}

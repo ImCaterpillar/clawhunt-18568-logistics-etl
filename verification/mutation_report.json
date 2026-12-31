@@ -1,0 +1,160 @@
+{
+  "total_mutants": 8,
+  "killed_mutants": 8,
+  "mutation_score": 1.0,
+  "all_rejected": true,
+  "generated_at": "2026-12-31T01:33:49.541495+00:00",
+  "mutants": [
+    {
+      "mutant_id": "MUT-01",
+      "name": "dedup-disabled",
+      "description": "关闭 event_id 幂等去重（重复事件重复计入）",
+      "file_mutated": "src/pipeline.py",
+      "original_snippet": "if eid in self.seen:",
+      "mutated_snippet": "if False:",
+      "pytest_exit_code": 1,
+      "rejected": true,
+      "duration_sec": 2.751,
+      "failed_test_count": 8,
+      "failed_tests_sample": [
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[11] - AssertionEr...",
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[2027] - Assertion...",
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[987654] - Asserti...",
+        "FAILED tests/test_outputs.py::test_input_sensitivity_no_hardcoded_output - As..."
+      ],
+      "summary_line": "8 failed, 3 passed in 0.77s",
+      "executed_at": "2026-12-31T01:33:27.973036+00:00"
+    },
+    {
+      "mutant_id": "MUT-02",
+      "name": "arrival-order-replay",
+      "description": "事件推导退化为按到达顺序而非 event_time 排序",
+      "file_mutated": "src/pipeline.py",
+      "original_snippet": "key=lambda x: (int(x[1][\"event_time\"]), x[0])",
+      "mutated_snippet": "key=lambda x: x[0]",
+      "pytest_exit_code": 1,
+      "rejected": true,
+      "duration_sec": 2.967,
+      "failed_test_count": 7,
+      "failed_tests_sample": [
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[11] - AssertionEr...",
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[2027] - Assertion...",
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[987654] - Asserti...",
+        "FAILED tests/test_outputs.py::test_input_sensitivity_no_hardcoded_output - As..."
+      ],
+      "summary_line": "7 failed, 4 passed in 1.08s",
+      "executed_at": "2026-12-31T01:33:30.946879+00:00"
+    },
+    {
+      "mutant_id": "MUT-03",
+      "name": "watermark-late-disabled",
+      "description": "迟到事件水线判定恒为 False（late_event_count 失效）",
+      "file_mutated": "src/pipeline.py",
+      "original_snippet": "if et < watermark:",
+      "mutated_snippet": "if False:",
+      "pytest_exit_code": 1,
+      "rejected": true,
+      "duration_sec": 3.404,
+      "failed_test_count": 7,
+      "failed_tests_sample": [
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[11] - AssertionEr...",
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[2027] - Assertion...",
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[987654] - Asserti...",
+        "FAILED tests/test_outputs.py::test_input_sensitivity_no_hardcoded_output - As..."
+      ],
+      "summary_line": "7 failed, 4 passed in 1.53s",
+      "executed_at": "2026-12-31T01:33:34.358209+00:00"
+    },
+    {
+      "mutant_id": "MUT-04",
+      "name": "vehicle-capacity-bypass",
+      "description": "绕过车辆装载容量上限检查",
+      "file_mutated": "src/pipeline.py",
+      "original_snippet": "if total_w > cap:\n                        continue",
+      "mutated_snippet": "if False:\n                        continue",
+      "pytest_exit_code": 1,
+      "rejected": true,
+      "duration_sec": 3.073,
+      "failed_test_count": 1,
+      "failed_tests_sample": [
+        "FAILED tests/test_outputs.py::test_tight_capacity_and_route_quota_enforced - ..."
+      ],
+      "summary_line": "1 failed, 10 passed in 1.07s",
+      "executed_at": "2026-12-31T01:33:37.441170+00:00"
+    },
+    {
+      "mutant_id": "MUT-05",
+      "name": "route-quota-bypass",
+      "description": "绕过线路配额上限检查",
+      "file_mutated": "src/pipeline.py",
+      "original_snippet": "if used + total_w > route_quota[s[\"route_id\"]]:",
+      "mutated_snippet": "if False:",
+      "pytest_exit_code": 1,
+      "rejected": true,
+      "duration_sec": 3.109,
+      "failed_test_count": 1,
+      "failed_tests_sample": [
+        "FAILED tests/test_outputs.py::test_tight_capacity_and_route_quota_enforced - ..."
+      ],
+      "summary_line": "1 failed, 10 passed in 1.20s",
+      "executed_at": "2026-12-31T01:33:40.556791+00:00"
+    },
+    {
+      "mutant_id": "MUT-06",
+      "name": "dag-dependency-bypass",
+      "description": "忽略波次 depends_on 前置依赖门禁",
+      "file_mutated": "src/pipeline.py",
+      "original_snippet": "if any(not active[d][\"dispatched\"] for d in s[\"depends_on\"]):",
+      "mutated_snippet": "if False:",
+      "pytest_exit_code": 1,
+      "rejected": true,
+      "duration_sec": 3.153,
+      "failed_test_count": 7,
+      "failed_tests_sample": [
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[11] - AssertionEr...",
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[2027] - Assertion...",
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[987654] - Asserti...",
+        "FAILED tests/test_outputs.py::test_input_sensitivity_no_hardcoded_output - As..."
+      ],
+      "summary_line": "7 failed, 4 passed in 1.19s",
+      "executed_at": "2026-12-31T01:33:43.717076+00:00"
+    },
+    {
+      "mutant_id": "MUT-07",
+      "name": "checkpoint-loses-dedup-set",
+      "description": "checkpoint 恢复时清空去重集合导致重放重复摄入",
+      "file_mutated": "src/pipeline.py",
+      "original_snippet": "self.seen = set(snapshot[\"seen\"])",
+      "mutated_snippet": "self.seen = set()",
+      "pytest_exit_code": 1,
+      "rejected": true,
+      "duration_sec": 2.721,
+      "failed_test_count": 1,
+      "failed_tests_sample": [
+        "FAILED tests/test_outputs.py::test_checkpoint_restore_equivalence_and_cli - A..."
+      ],
+      "summary_line": "1 failed, 10 passed in 0.74s",
+      "executed_at": "2026-12-31T01:33:46.444322+00:00"
+    },
+    {
+      "mutant_id": "MUT-08",
+      "name": "ready-time-overwritten",
+      "description": "重复 dispatch 事件覆盖首次就绪时间 ready_since",
+      "file_mutated": "src/pipeline.py",
+      "original_snippet": "if s[\"ready_since\"] is None:",
+      "mutated_snippet": "if True:",
+      "pytest_exit_code": 1,
+      "rejected": true,
+      "duration_sec": 3.085,
+      "failed_test_count": 5,
+      "failed_tests_sample": [
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[11] - AssertionEr...",
+        "FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[2027] - Assertion...",
+        "FAILED tests/test_outputs.py::test_input_sensitivity_no_hardcoded_output - As...",
+        "FAILED tests/test_outputs.py::test_duplicate_and_replay_idempotency - Asserti..."
+      ],
+      "summary_line": "5 failed, 6 passed in 1.14s",
+      "executed_at": "2026-12-31T01:33:49.535480+00:00"
+    }
+  ]
+}

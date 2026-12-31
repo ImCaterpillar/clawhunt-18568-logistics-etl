@@ -1,0 +1,4 @@
+[AC2] Initial unmodified workspace pytest exit_code=1 (non-zero expected) | 9 failed, 2 passed in 0.75s
+[AC2] Reference solution pytest exit_code=0 (0 expected) | 11 passed in 1.12s
+[AC4] Milestone DAG & all 5 checkpoints exit_code=0 topo=['M1', 'M2', 'M3', 'M4', 'M5']
+OVERALL_PASSED=True

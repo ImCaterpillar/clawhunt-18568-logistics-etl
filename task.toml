@@ -1,0 +1,23 @@
+version = "1.0"
+
+[metadata]
+name = "logistics-dispatch-pipeline-refactor"
+description = "Refactor a coupled legacy logistics dispatch pipeline into an idempotent staged data pipeline."
+category = "software_engineering"
+subcategory = "data_pipeline_refactoring"
+difficulty = "hard"
+tags = ["logistics", "dispatch", "data-pipeline", "idempotency", "watermark", "checkpoint"]
+provenance = "synthetic-original"
+license = "MIT"
+
+[environment]
+dockerfile = "environment/Dockerfile"
+build_context = "environment"
+timeout_sec = 1200
+
+[agent]
+timeout_sec = 7200
+
+[verifier]
+command = "bash tests/test.sh"
+timeout_sec = 300

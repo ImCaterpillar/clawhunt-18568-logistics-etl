@@ -1,0 +1,235 @@
+$ pytest tests/test_outputs.py -q  (WORKSPACE=D:\Temp\Cache\lv18568_pheid5h5\empty_ws, unmodified legacy)
+exit_code=1
+
+FFFFFFFFF..                                                              [100%]
+================================== FAILURES ===================================
+______________________ test_exact_match_hidden_seeds[11] ______________________
+
+seed = 11
+
+    @pytest.mark.parametrize("seed", [11, 2027, 987654])
+    def test_exact_match_hidden_seeds(seed):
+        cfg, evs = generate_case(seed=seed, num_events=4000, num_waves=45)
+        got = _run(cfg, evs)
+        exp = expected_result(cfg, evs)
+>       assert got == exp
+E       AssertionError: assert {'applied_eve...9', ...], ...} == {'applied_eve...1', ...], ...}
+E         
+E         Differing items:
+E         {'route_quota_used': {'R03': 1030, 'R00': 330, 'R02': 1674, 'R01': 727, ...}} != {'route_quota_used': {'R04': 1253, 'R02': 2822, 'R05': 1671, 'R00': 738, ...}}
+E         {'late_event_count': 3305} != {'late_event_count': 2964}
+E         {'applied_event_count': 4000} != {'applied_event_count': 3616}
+E         {'dispatched_waves': [{'wave_id': 'W000', 'vehicle_id': 'V000', 'route_id': 'R04', 'hub_id': 'H00', ...}, {'wave_id': ...'R02', 'hub_id': 'H03', ...}, {'wave_id': 'W008', 'vehicle_id': 'V008', 'route_id': 'R03', 'hub_id': 'H02', ...}, ...]} != {'dispatched_waves': [{'wave_id': 'W000...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_outputs.py:43: AssertionError
+_____________________ test_exact_match_hidden_seeds[2027] _____________________
+
+seed = 2027
+
+    @pytest.mark.parametrize("seed", [11, 2027, 987654])
+    def test_exact_match_hidden_seeds(seed):
+        cfg, evs = generate_case(seed=seed, num_events=4000, num_waves=45)
+        got = _run(cfg, evs)
+        exp = expected_result(cfg, evs)
+>       assert got == exp
+E       AssertionError: assert {'applied_eve...8', ...], ...} == {'applied_eve...8', ...], ...}
+E         
+E         Differing items:
+E         {'route_quota_used': {'R04': 1647, 'R02': 1799, 'R03': 1490, 'R01': 2322, ...}} != {'route_quota_used': {'R01': 1205, 'R04': 1605, 'R02': 1179, 'R03': 1851, ...}}
+E         {'late_event_count': 3282} != {'late_event_count': 2871}
+E         {'applied_event_count': 4000} != {'applied_event_count': 3547}
+E         {'dispatched_waves': [{'wave_id': 'W001', 'vehicle_id': 'V001', 'route_id': 'R04', 'hub_id': 'H02', ...}, {'wave_id': ...'R05', 'hub_id': 'H02', ...}, {'wave_id': 'W006', 'vehicle_id': 'V006', 'route_id': 'R02', 'hub_id': 'H00', ...}, ...]} != {'dispatched_waves': [{'wave_id': 'W...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_outputs.py:43: AssertionError
+____________________ test_exact_match_hidden_seeds[987654] ____________________
+
+seed = 987654
+
+    @pytest.mark.parametrize("seed", [11, 2027, 987654])
+    def test_exact_match_hidden_seeds(seed):
+        cfg, evs = generate_case(seed=seed, num_events=4000, num_waves=45)
+        got = _run(cfg, evs)
+        exp = expected_result(cfg, evs)
+>       assert got == exp
+E       AssertionError: assert {'applied_eve...8', ...], ...} == {'applied_eve...4', ...], ...}
+E         
+E         Differing items:
+E         {'route_quota_used': {'R04': 2146, 'R01': 553, 'R00': 1027, 'R02': 1766, ...}} != {'route_quota_used': {'R00': 988, 'R05': 310, 'R04': 1388, 'R03': 659, ...}}
+E         {'late_event_count': 3261} != {'late_event_count': 2891}
+E         {'applied_event_count': 4000} != {'applied_event_count': 3596}
+E         {'dispatched_waves': [{'wave_id': 'W000', 'vehicle_id': 'V000', 'route_id': 'R00', 'hub_id': 'H00', ...}, {'wave_id': ...'R03', 'hub_id': 'H03', ...}, {'wave_id': 'W007', 'vehicle_id': 'V007', 'route_id': 'R00', 'hub_id': 'H00', ...}, ...]} != {'dispatched_waves': [{'wave_id': 'W000'...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_outputs.py:43: AssertionError
+_________________ test_input_sensitivity_no_hardcoded_output __________________
+
+    def test_input_sensitivity_no_hardcoded_output():
+        cfg, evs = generate_case(seed=777, num_events=1500, num_waves=25)
+        r1 = _run(cfg, evs)
+        cfg2, evs2 = generate_case(seed=778, num_events=1500, num_waves=25)
+        r2 = _run(cfg2, evs2)
+        assert r1 != r2
+>       assert r2 == expected_result(cfg2, evs2)
+E       AssertionError: assert {'applied_eve...9', ...], ...} == {'applied_eve...4', ...], ...}
+E         
+E         Differing items:
+E         {'route_quota_used': {'R05': 26, 'R04': 438, 'R03': 607, 'R01': 1199, ...}} != {'route_quota_used': {'R00': 907, 'R04': 841, 'R01': 298, 'R03': 1465, ...}}
+E         {'late_event_count': 1200} != {'late_event_count': 1080}
+E         {'applied_event_count': 1500} != {'applied_event_count': 1362}
+E         {'dispatched_waves': [{'wave_id': 'W000', 'vehicle_id': 'V000', 'route_id': 'R00', 'hub_id': 'H01', ...}, {'wave_id': ...'R01', 'hub_id': 'H02', ...}, {'wave_id': 'W006', 'vehicle_id': 'V006', 'route_id': 'R00', 'hub_id': 'H00', ...}, ...]} != {'dispatched_waves': [{'wave_id': 'W000', '...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_outputs.py:52: AssertionError
+____________________ test_duplicate_and_replay_idempotency ____________________
+
+    def test_duplicate_and_replay_idempotency():
+        cfg, evs = generate_case(seed=33, num_events=3000, num_waves=30, dup_rate=0.3)
+        p = _load_pipeline_cls()(cfg)
+        p.process(evs[:1200])
+        p.process(evs[:1200])  # replay exact same prefix
+        p.process(evs)
+        p.process(evs)  # full replay again
+>       assert p.result() == expected_result(cfg, evs)
+E       AssertionError: assert {'applied_eve... 'W029'], ...} == {'applied_eve...2', ...], ...}
+E         
+E         Differing items:
+E         {'route_quota_used': {'R05': 1467, 'R04': 85, 'R03': 713, 'R02': 1128, ...}} != {'route_quota_used': {'R02': 1013, 'R04': 955, 'R05': 1391, 'R00': 489, ...}}
+E         {'late_event_count': 7754} != {'late_event_count': 1841}
+E         {'applied_event_count': 8400} != {'applied_event_count': 2335}
+E         {'dispatched_waves': [{'wave_id': 'W000', 'vehicle_id': 'V000', 'route_id': 'R02', 'hub_id': 'H00', ...}, {'wave_id': ...'R00', 'hub_id': 'H02', ...}, {'wave_id': 'W007', 'vehicle_id': 'V007', 'route_id': 'R00', 'hub_id': 'H02', ...}, ...]} != {'dispatched_waves': [{'wave_id': 'W000',...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_outputs.py:63: AssertionError
+________________ test_out_of_order_invariance_and_late_events _________________
+
+    def test_out_of_order_invariance_and_late_events():
+        cfg, evs = generate_case(seed=55, num_events=2500, num_waves=35, late_rate=0.0)
+        # Make all event_times distinct so permutation strictly changes only arrival order
+        for i, ev in enumerate(evs):
+            ev["event_time"] = 1_700_000_000 + i * 10
+        # Inject genuine late arrivals: move some early events near the end of the stream
+        rng = random.Random(5)
+        tail_extra = [dict(evs[i], event_id=f"LATE{i}") for i in range(0, 200, 4)]
+        for e in tail_extra:
+            e["event_time"] += 25  # slightly after window start but far behind current max
+        shuffled = list(evs) + tail_extra
+        rng.shuffle(shuffled)
+        got = _run(cfg, shuffled)
+        exp = expected_result(cfg, shuffled)
+>       assert got == exp
+E       AssertionError: assert {'applied_eve...5', ...], ...} == {'applied_eve...2', ...], ...}
+E         
+E         Differing items:
+E         {'route_quota_used': {'R04': 0, 'R00': 222, 'R03': 994, 'R02': 60, ...}} != {'route_quota_used': {'R01': 995, 'R00': 295, 'R02': 262, 'R03': 316, ...}}
+E         {'late_event_count': 2531} != {'late_event_count': 2276}
+E         {'applied_event_count': 2550} != {'applied_event_count': 2293}
+E         {'dispatched_waves': [{'wave_id': 'W002', 'vehicle_id': 'V002', 'route_id': 'R02', 'hub_id': 'H01', ...}, {'wave_id': ...'R01', 'hub_id': 'H00', ...}, {'wave_id': 'W008', 'vehicle_id': 'V008', 'route_id': 'R02', 'hub_id': 'H02', ...}, ...]} != {'dispatched_waves': [{'wave_id': 'W001', 'vehi...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_outputs.py:81: AssertionError
+________________ test_capacity_route_quota_and_dag_constraints ________________
+
+    def test_capacity_route_quota_and_dag_constraints():
+        cfg, evs = generate_case(seed=909, num_events=8000, num_waves=60)
+        out = _run(cfg, evs)
+        deps = {w["wave_id"]: w.get("depends_on", []) for w in cfg["waves"]}
+>       assert out == expected_result(cfg, evs)
+E       AssertionError: assert {'applied_eve...6', ...], ...} == {'applied_eve...3', ...], ...}
+E         
+E         Differing items:
+E         {'route_quota_used': {'R05': 1781, 'R02': 1758, 'R00': 2959, 'R01': 2440, ...}} != {'route_quota_used': {'R03': 1247, 'R02': 1771, 'R01': 2177, 'R00': 2462, ...}}
+E         {'late_event_count': 6539} != {'late_event_count': 5751}
+E         {'applied_event_count': 8000} != {'applied_event_count': 7130}
+E         {'dispatched_waves': [{'wave_id': 'W000', 'vehicle_id': 'V000', 'route_id': 'R03', 'hub_id': 'H00', ...}, {'wave_id': ...'R00', 'hub_id': 'H02', ...}, {'wave_id': 'W007', 'vehicle_id': 'V007', 'route_id': 'R03', 'hub_id': 'H02', ...}, ...]} != {'dispatched_waves': [{'wave_id': 'W...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_outputs.py:96: AssertionError
+________________ test_tight_capacity_and_route_quota_enforced _________________
+
+    def test_tight_capacity_and_route_quota_enforced():
+        cfg = {
+            "waves": [
+                {"wave_id": "A1", "vehicle_id": "T1", "route_id": "Q1", "hub_id": "H0", "depends_on": []},
+                {"wave_id": "A2", "vehicle_id": "T3", "route_id": "Q2", "hub_id": "H0", "depends_on": []},
+                {"wave_id": "A3", "vehicle_id": "T1", "route_id": "Q1", "hub_id": "H0", "depends_on": []},
+                {"wave_id": "B1", "vehicle_id": "T2", "route_id": "Q1", "hub_id": "H0", "depends_on": ["A1"]},
+            ],
+            "vehicles": {"T1": {"capacity": 200}, "T2": {"capacity": 200}, "T3": {"capacity": 200}},
+            "route_quota": {"Q1": 320},
+            "watermark_delay": 60,
+        }
+        evs = [
+            {"event_id": "1", "event_time": 100, "type": "assign", "wave_id": "A1", "waybill_id": "w1", "weight": 180},
+            {"event_id": "2", "event_time": 101, "type": "dispatch", "wave_id": "A1"},
+            {"event_id": "3", "event_time": 102, "type": "assign", "wave_id": "A2", "waybill_id": "w2", "weight": 260},
+            {"event_id": "4", "event_time": 103, "type": "dispatch", "wave_id": "A2"},  # A2 exceeds T1 capacity 200
+            {"event_id": "5", "event_time": 104, "type": "assign", "wave_id": "A3", "waybill_id": "w3", "weight": 170},
+            {"event_id": "6", "event_time": 105, "type": "dispatch", "wave_id": "A3"},  # A3 blocked by route quota 320 (180+170>320)
+            {"event_id": "7", "event_time": 106, "type": "assign", "wave_id": "B1", "waybill_id": "w4", "weight": 120},
+            {"event_id": "8", "event_time": 107, "type": "dispatch", "wave_id": "B1"},
+        ]
+        out = _run(cfg, evs)
+>       assert out == expected_result(cfg, evs)
+E       AssertionError: assert {'applied_eve...: ['A2'], ...} == {'applied_eve...', 'A3'], ...}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'vehicle_load': {'T1': 350, 'T2': 120}} != {'vehicle_load': {'T1': 180, 'T2': 120}}
+E         {'route_quota_used': {'Q1': 470}} != {'route_quota_used': {'Q1': 300}}
+E         {'pending_wave_ids': ['A2']} != {'pending_wave_ids': ['A2', 'A3']}
+E         {'dispatched_waves': [{'wave_id': 'A1', 'vehicle_id': 'T1', 'route_id': 'Q1', 'hub_id': 'H0', ...}, {'wave_id': 'A3', ... 'route_id': 'Q1', 'hub_id': 'H0', ...}, {'wave_id': 'B1', 'vehicle_id': 'T2', 'route_id': 'Q1', 'hub_id': 'H0', ...}]} != {'dispatched_waves': [{'wave_id': 'A1', 'vehicle_id':...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests\test_outputs.py:131: AssertionError
+_________________ test_checkpoint_restore_equivalence_and_cli _________________
+
+tmp_path = WindowsPath('D:/Temp/Cache/pytest-of-Caterpillar/pytest-51/test_checkpoint_restore_equiva0')
+
+    def test_checkpoint_restore_equivalence_and_cli(tmp_path):
+        cfg, evs = generate_case(seed=1234, num_events=3000, num_waves=35)
+        Pipeline = _load_pipeline_cls()
+        p1 = Pipeline(cfg)
+        p1.process(evs)
+        baseline = p1.result()
+    
+        p2 = Pipeline(cfg)
+        for cut_a, cut_b in [(0, 777), (777, 1611), (1611, len(evs))]:
+            p2.process(evs[cut_a:cut_b])
+            snap = json.loads(json.dumps(p2.snapshot()))  # serialize round-trip
+            p3 = Pipeline(cfg)
+            p3.restore(snap)
+            p2 = p3
+        p2.process(evs[len(evs):])  # empty tail
+>       assert p2.result() == baseline
+E       AssertionError: assert {'applied_eve...8', ...], ...} == {'applied_eve...1', ...], ...}
+E         
+E         Differing items:
+E         {'route_quota_used': {'R01': 0, 'R05': 0, 'R00': 0, 'R03': 0, ...}} != {'route_quota_used': {'R05': 1515, 'R02': 468, 'R03': 1180, 'R04': 202, ...}}
+E         {'late_event_count': 0} != {'late_event_count': 2485}
+E         {'applied_event_count': 50} != {'applied_event_count': 3000}
+E         {'dispatched_waves': [{'wave_id': 'W001', 'vehicle_id': 'V001', 'route_id': 'R05', 'hub_id': 'H00', ...}, {'wave_id': ...'R00', 'hub_id': 'H01', ...}, {'wave_id': 'W014', 'vehicle_id': 'V002', 'route_id': 'R03', 'hub_id': 'H00', ...}, ...]} != {'dispatched_waves': [{'wave_id': 'W000', 'vehicle_id':...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_outputs.py:155: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[11] - AssertionEr...
+FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[2027] - Assertion...
+FAILED tests/test_outputs.py::test_exact_match_hidden_seeds[987654] - Asserti...
+FAILED tests/test_outputs.py::test_input_sensitivity_no_hardcoded_output - As...
+FAILED tests/test_outputs.py::test_duplicate_and_replay_idempotency - Asserti...
+FAILED tests/test_outputs.py::test_out_of_order_invariance_and_late_events - ...
+FAILED tests/test_outputs.py::test_capacity_route_quota_and_dag_constraints
+FAILED tests/test_outputs.py::test_tight_capacity_and_route_quota_enforced - ...
+FAILED tests/test_outputs.py::test_checkpoint_restore_equivalence_and_cli - A...
+9 failed, 2 passed in 0.75s

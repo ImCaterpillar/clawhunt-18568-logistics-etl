@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-31T01:33:08.363115+00:00",
+  "platform": "win32",
+  "empty_submission": {
+    "exit_code": 1,
+    "passed_clean": true,
+    "duration_sec": 2.657,
+    "summary_tail": "9 failed, 2 passed in 0.75s"
+  },
+  "reference_solution": {
+    "exit_code": 0,
+    "all_passed": true,
+    "duration_sec": 2.955,
+    "summary_tail": "11 passed in 1.12s"
+  },
+  "milestones_exit_code": 0,
+  "milestones_stdout": "DAG valid (acyclic, 5 nodes). Topological order: M1 -> M2 -> M3 -> M4 -> M5\n[M1] checkpoint CP1 passed=True (2.12s)\n[M2] checkpoint CP2 passed=True (2.08s)\n[M3] checkpoint CP3 passed=True (1.97s)\n[M4] checkpoint CP4 passed=True (2.00s)\n[M5] checkpoint CP5 passed=True (2.78s)",
+  "overall_passed": true,
+  "finished_at": "2026-12-31T01:33:25.113718+00:00"
+}

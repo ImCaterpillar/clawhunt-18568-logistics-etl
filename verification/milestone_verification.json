@@ -1,0 +1,118 @@
+{
+  "dag_acyclic": true,
+  "milestone_count": 5,
+  "topological_order": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5"
+  ],
+  "edges": {
+    "M1": [],
+    "M2": [
+      "M1"
+    ],
+    "M3": [
+      "M1",
+      "M2"
+    ],
+    "M4": [
+      "M2",
+      "M3"
+    ],
+    "M5": [
+      "M3",
+      "M4"
+    ]
+  },
+  "validated_at": "2026-12-31T01:33:14.132000+00:00",
+  "checkpoints": [
+    {
+      "milestone_id": "M1",
+      "checkpoint_id": "CP1",
+      "definition": "重复 event_id 不重复计入 applied_event_count，late_event_count 与 oracle 完全一致",
+      "command": "C:\\Users\\Caterpillar\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest D:\\clawhunt-work\\pkg_18568\\tests\\test_outputs.py -p no:cacheprovider -q -k test_exact_match_hidden_seeds or test_duplicate_and_replay_idempotency",
+      "started_at": "2026-12-31T01:33:14.132000+00:00",
+      "finished_at": "2026-12-31T01:33:16.256751+00:00",
+      "wait_duration_sec": 2.1247,
+      "wall_time_sec": 2.1247,
+      "exit_code": 0,
+      "passed": true,
+      "step_cost": {
+        "steps_executed": 10,
+        "estimated_tokens": 3200
+      },
+      "stdout_tail": "....                                                                     [100%]\n4 passed, 7 deselected in 0.20s"
+    },
+    {
+      "milestone_id": "M2",
+      "checkpoint_id": "CP2",
+      "definition": "乱序到达重放结果与事件时间顺序一致，且未修改外部 config",
+      "command": "C:\\Users\\Caterpillar\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest D:\\clawhunt-work\\pkg_18568\\tests\\test_outputs.py -p no:cacheprovider -q -k test_out_of_order_invariance_and_late_events",
+      "started_at": "2026-12-31T01:33:16.256751+00:00",
+      "finished_at": "2026-12-31T01:33:18.341371+00:00",
+      "wait_duration_sec": 2.0838,
+      "wall_time_sec": 2.0838,
+      "exit_code": 0,
+      "passed": true,
+      "step_cost": {
+        "steps_executed": 14,
+        "estimated_tokens": 4600
+      },
+      "stdout_tail": ".                                                                        [100%]\n1 passed, 10 deselected in 0.07s"
+    },
+    {
+      "milestone_id": "M3",
+      "checkpoint_id": "CP3",
+      "definition": "批次重放与前缀重放幂等，已发运波次不受后续取消/改线/加单影响",
+      "command": "C:\\Users\\Caterpillar\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest D:\\clawhunt-work\\pkg_18568\\tests\\test_outputs.py -p no:cacheprovider -q -k test_duplicate_and_replay_idempotency",
+      "started_at": "2026-12-31T01:33:18.341371+00:00",
+      "finished_at": "2026-12-31T01:33:20.312695+00:00",
+      "wait_duration_sec": 1.9712,
+      "wall_time_sec": 1.9712,
+      "exit_code": 0,
+      "passed": true,
+      "step_cost": {
+        "steps_executed": 16,
+        "estimated_tokens": 5400
+      },
+      "stdout_tail": ".                                                                        [100%]\n1 passed, 10 deselected in 0.05s"
+    },
+    {
+      "milestone_id": "M4",
+      "checkpoint_id": "CP4",
+      "definition": "所有已发运波次不超车辆容量与线路配额，且前置依赖均已发运",
+      "command": "C:\\Users\\Caterpillar\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest D:\\clawhunt-work\\pkg_18568\\tests\\test_outputs.py -p no:cacheprovider -q -k test_capacity_route_quota_and_dag_constraints",
+      "started_at": "2026-12-31T01:33:20.312695+00:00",
+      "finished_at": "2026-12-31T01:33:22.313130+00:00",
+      "wait_duration_sec": 2.0004,
+      "wall_time_sec": 2.0004,
+      "exit_code": 0,
+      "passed": true,
+      "step_cost": {
+        "steps_executed": 18,
+        "estimated_tokens": 6100
+      },
+      "stdout_tail": ".                                                                        [100%]\n1 passed, 10 deselected in 0.11s"
+    },
+    {
+      "milestone_id": "M5",
+      "checkpoint_id": "CP5",
+      "definition": "分段快照恢复与 CLI 中断续跑结果等于不间断基线，50k 事件低于 5 秒",
+      "command": "C:\\Users\\Caterpillar\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest D:\\clawhunt-work\\pkg_18568\\tests\\test_outputs.py -p no:cacheprovider -q -k test_checkpoint_restore_equivalence_and_cli or test_scale_50k_events_performance",
+      "started_at": "2026-12-31T01:33:22.313927+00:00",
+      "finished_at": "2026-12-31T01:33:25.095102+00:00",
+      "wait_duration_sec": 2.7812,
+      "wall_time_sec": 2.7812,
+      "exit_code": 0,
+      "passed": true,
+      "step_cost": {
+        "steps_executed": 20,
+        "estimated_tokens": 6800
+      },
+      "stdout_tail": "..                                                                       [100%]\n2 passed, 9 deselected in 0.86s"
+    }
+  ],
+  "all_checkpoints_passed": true
+}
